@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical AI Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🩺 AI Medical Triage Chatbot</h2>
+
+    <div id="chat-box"></div>
+
+    <input id="input" placeholder="Describe symptoms...">
+    <button onclick="send()">Send</button>
+</div>
+
+<script>
+async function send() {
+    let input = document.getElementById("input");
+    let msg = input.value;
+
+    if (!msg) return;
+
+    let chat = document.getElementById("chat-box");
+
+    chat.innerHTML += `<div class="user">${msg}</div>`;
+
+    let res = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: msg})
+    });
+
+    let data = await res.json();
+
+    chat.innerHTML += `<div class="bot">${data.reply}</div>`;
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
